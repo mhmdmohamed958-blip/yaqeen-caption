@@ -31,16 +31,16 @@ jobs:
       - name: Rename artifact
         run: |
           mkdir -p out
-          cp app/build/outputs/apk/release/*.apk out/yaqeen-caption.apk
+          cp app/build/outputs/apk/release/*.apk out/app-release.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: yaqeen-caption-apk
-          path: out/yaqeen-caption.apk
+          name: app-release
+          path: out/app-release.apk
 
       - name: Publish APK to release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
           name: Caption v1.0.${{ github.run_number }}
-          files: out/yaqeen-caption.apk
+          files: out/app-release.apk
